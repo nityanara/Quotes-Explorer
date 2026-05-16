@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FAF9F6;
+  --color-primary: #C18C7E;
+  --color-secondary: #E5E7EB;
+  --color-accent: #2D3748;
+  --color-curated-brown: #7D5A50;
+  --color-curated-tan: #EADEDA;
+  
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-accent);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 rounded-md transition-all duration-300;
+    background-color: var(--color-primary);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--color-primary);
+    opacity: 0.9;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 bg-white rounded-md transition-all duration-300;
+    color: var(--color-primary);
+    border: 1px solid rgba(193, 140, 126, 0.2);
+  }
+
+  .editorial-card {
+    @apply bg-white p-8 rounded-xl shadow-sm border border-gray-100 transition-shadow duration-300;
+  }
+  
+  .editorial-card:hover {
+    @apply shadow-md;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
+}
